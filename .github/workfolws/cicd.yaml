@@ -1,15 +1,17 @@
+
 name: CI Pipeline
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout latest
+      - name: Checkout code
         uses: actions/checkout@v5
 
       - name: Setup Node.js
@@ -20,5 +22,5 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Run test
+      - name: Run Test
         run: npm test
